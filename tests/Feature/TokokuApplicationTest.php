@@ -2,9 +2,9 @@
 
 namespace Tests\Feature;
 
-use App\Livewire\MarketplaceCatalog;
-use App\Livewire\PcBuilderWorkbench;
-use App\Livewire\ServiceCenterPage;
+use App\WebPublik\KatalogTokoPage;
+use App\WebPublik\RakitPcPage;
+use App\WebPublik\LayananServisPage;
 use App\Models\PcBuild;
 use App\Models\Product;
 use App\Models\ServiceTicket;
@@ -59,7 +59,7 @@ class TokokuApplicationTest extends TestCase
 
     public function test_marketplace_filters_and_empty_state_work(): void
     {
-        Livewire::test(MarketplaceCatalog::class)
+        Livewire::test(KatalogTokoPage::class)
             ->set('conditionFilter', 'minus_parts')
             ->assertSee('Gigabyte GA-H81M-DS2')
             ->set('search', 'KATAKUNCIYANGTIDAKADA999')
@@ -71,7 +71,7 @@ class TokokuApplicationTest extends TestCase
 
     public function test_pc_builder_preset_and_saving_share_code_work(): void
     {
-        Livewire::test(PcBuilderWorkbench::class)
+        Livewire::test(RakitPcPage::class)
             ->assertSee('Menunggu Pilihan Part')
             ->call('applySmartTierPreset', 'budget')
             ->assertDontSee('Menunggu Pilihan Part')
@@ -91,7 +91,7 @@ class TokokuApplicationTest extends TestCase
 
     public function test_service_tracking_and_booking_submission_work(): void
     {
-        Livewire::test(ServiceCenterPage::class)
+        Livewire::test(LayananServisPage::class)
             ->set('ticketInput', 'SRV-202611-0001')
             ->set('pinInput', '9999')
             ->call('lookupTicket')
@@ -100,7 +100,7 @@ class TokokuApplicationTest extends TestCase
             ->assertSee('92°C')
             ->assertSee('67°C');
 
-        Livewire::test(ServiceCenterPage::class)
+        Livewire::test(LayananServisPage::class)
             ->set('customerName', 'Rizky Pratama')
             ->set('customerPhone', '081355667788')
             ->set('deviceType', 'PC Rakitan Desktop')
@@ -136,7 +136,7 @@ class TokokuApplicationTest extends TestCase
         $product = Product::query()->where('stock', '>', 0)->firstOrFail();
         $initialStock = $product->stock;
         Livewire::actingAs($admin)
-            ->test(\App\Filament\Pages\AdminDashboard::class)
+            ->test(\App\PanelAdmin\Halaman\BerandaAdminPage::class)
             ->call('adjustProductStock', $product->id, 2)
             ->call('setTicketFilter', 'ready');
         $this->assertSame($initialStock + 2, $product->fresh()->stock);
@@ -148,7 +148,7 @@ class TokokuApplicationTest extends TestCase
 
         $unassigned = ServiceTicket::query()->where('ticket_number', 'SRV-202611-0002')->firstOrFail();
         Livewire::actingAs($tech)
-            ->test(\App\Filament\Teknisi\Pages\WorkshopBoard::class)
+            ->test(\App\PanelTeknisi\Halaman\PapanBengkelPage::class)
             ->call('claimTicket', $unassigned->id)
             ->call('openQuickWorkbench', $unassigned->id)
             ->set('editTempBefore', 89)

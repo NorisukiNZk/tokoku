@@ -2,8 +2,8 @@
 
 namespace App\Models;
 
-use App\Services\ActivityLogger;
-use App\Services\SparepartInventoryService;
+use App\FiturLogic\CatatLogAudit;
+use App\FiturLogic\StokSparepartBengkel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -91,8 +91,8 @@ class ServiceTicket extends Model
 
         static::saved(function (self $ticket) {
             static::flushNavigationCache();
-            if ($ticket->wasChanged('status') && class_exists(SparepartInventoryService::class)) {
-                app(SparepartInventoryService::class)->syncTicketPartsForStatus($ticket);
+            if ($ticket->wasChanged('status') && class_exists(StokSparepartBengkel::class)) {
+                app(StokSparepartBengkel::class)->syncTicketPartsForStatus($ticket);
             }
         });
 
@@ -127,7 +127,7 @@ class ServiceTicket extends Model
                 $parts[] = 'Data tiket servis diperbarui.';
             }
 
-            ActivityLogger::record(
+            CatatLogAudit::record(
                 action: 'ticket_updated',
                 subjectType: 'ServiceTicket',
                 subjectId: $ticket->id,

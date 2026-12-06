@@ -2,15 +2,15 @@
 
 namespace Tests\Feature;
 
-use App\Filament\Pages\WorkshopReportPage;
-use App\Filament\Resources\ActivityLogResource;
-use App\Livewire\ServiceCenterPage;
+use App\PanelAdmin\Halaman\LaporanOmzetPage;
+use App\PanelAdmin\MenuData\Pengaturan\LogAuditResource;
+use App\WebPublik\LayananServisPage;
 use App\Models\ActivityLog;
 use App\Models\Product;
 use App\Models\ServiceTicket;
 use App\Models\StoreSetting;
 use App\Models\User;
-use App\Services\QrCodeSvgService;
+use App\FiturLogic\GeneratorQrSvg;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\RateLimiter;
@@ -37,7 +37,7 @@ class TokokuWorkshopFeaturesTest extends TestCase
         $this->assertSame('waiting_approval', $ticket->status);
         $this->assertNull($ticket->customer_approved_at);
 
-        Livewire::test(ServiceCenterPage::class)
+        Livewire::test(LayananServisPage::class)
             ->set('ticketInput', 'SRV-202611-0003')
             ->set('pinInput', '3333')
             ->call('lookupTicket')
@@ -65,7 +65,7 @@ class TokokuWorkshopFeaturesTest extends TestCase
         ]);
 
         // Second approval attempt must be rejected because status is no longer waiting_approval.
-        Livewire::test(ServiceCenterPage::class)
+        Livewire::test(LayananServisPage::class)
             ->set('ticketInput', 'SRV-202611-0003')
             ->set('pinInput', '3333')
             ->call('lookupTicket')
@@ -75,7 +75,7 @@ class TokokuWorkshopFeaturesTest extends TestCase
 
     public function test_before_after_photos_and_local_qr_svg_render_on_service_and_pc_builder_pages(): void
     {
-        $qrSvg = app(QrCodeSvgService::class)->generateInlineSvg('https://tokoku.local/servis?tiket=SRV-202611-0001&pin=1234', 96);
+        $qrSvg = app(GeneratorQrSvg::class)->generateInlineSvg('https://tokoku.local/servis?tiket=SRV-202611-0001&pin=1234', 96);
         $this->assertStringContainsString('<svg', $qrSvg);
         $this->assertStringNotContainsString('<?xml', $qrSvg);
 
@@ -171,10 +171,10 @@ class TokokuWorkshopFeaturesTest extends TestCase
 
         // Read-only audit guard checks
         $sampleLog = ActivityLog::query()->latest('id')->firstOrFail();
-        $this->assertFalse(ActivityLogResource::canCreate());
-        $this->assertFalse(ActivityLogResource::canEdit($sampleLog));
-        $this->assertFalse(ActivityLogResource::canDelete($sampleLog));
-        $this->assertFalse(ActivityLogResource::canDeleteAny());
+        $this->assertFalse(LogAuditResource::canCreate());
+        $this->assertFalse(LogAuditResource::canEdit($sampleLog));
+        $this->assertFalse(LogAuditResource::canDelete($sampleLog));
+        $this->assertFalse(LogAuditResource::canDeleteAny());
 
         // Admin can access both Audit Log and Revenue Report
         $this->get('/admin/activity-logs')
@@ -205,14 +205,14 @@ class TokokuWorkshopFeaturesTest extends TestCase
             'customer_name' => '=SUM(A1:A2) Uji Formula',
         ]);
 
-        $component = Livewire::test(WorkshopReportPage::class)
+        $component = Livewire::test(LaporanOmzetPage::class)
             ->assertSee('Laporan Omzet & Kinerja Teknisi')
             ->call('setPeriod', '7d')
             ->assertSet('period', '7d')
             ->call('setPeriod', 'all')
             ->assertSet('period', 'all');
 
-        $page = new WorkshopReportPage();
+        $page = new LaporanOmzetPage();
         $page->period = 'all';
 
         $serviceResponse = $page->exportServiceCsv();

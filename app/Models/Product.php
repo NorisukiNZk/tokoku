@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Services\ActivityLogger;
+use App\FiturLogic\CatatLogAudit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Support\Facades\Cache;
@@ -93,7 +93,7 @@ class Product extends Model
                 }
             }
 
-            ActivityLogger::record(
+            CatatLogAudit::record(
                 action: 'product_updated',
                 subjectType: 'Product',
                 subjectId: $product->id,
@@ -106,7 +106,7 @@ class Product extends Model
 
         static::deleted(function (self $product) {
             static::flushProductCaches();
-            ActivityLogger::record(
+            CatatLogAudit::record(
                 action: 'product_deleted',
                 subjectType: 'Product',
                 subjectId: $product->id,

@@ -2,11 +2,11 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Pages\AdminDashboard;
-use App\Filament\Pages\Auth\TokokuLogin;
-use App\Filament\Pages\Auth\TokokuRequestPasswordReset;
-use App\Filament\Pages\Auth\TokokuResetPassword;
-use App\Filament\Teknisi\Pages\WorkshopBoard;
+use App\PanelAdmin\Halaman\BerandaAdminPage;
+use App\PanelAdmin\LoginAuth\LoginStafPage;
+use App\PanelAdmin\LoginAuth\LupaPasswordPinPage;
+use App\PanelAdmin\LoginAuth\ResetPasswordPage;
+use App\PanelTeknisi\Halaman\PapanBengkelPage;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -32,12 +32,12 @@ class AdminPanelProvider extends PanelProvider
             ->default()
             ->id('admin')
             ->path('admin')
-            ->login(TokokuLogin::class)
-            ->passwordReset(TokokuRequestPasswordReset::class, TokokuResetPassword::class)
+            ->login(LoginStafPage::class)
+            ->passwordReset(LupaPasswordPinPage::class, ResetPasswordPage::class)
             ->spa()
             ->font('Inter')
             ->brandName('Tokoku Admin')
-            ->brandLogo(fn () => view('filament.components.brand-logo', ['role' => 'Admin Toko']))
+            ->brandLogo(fn () => view('komponen-panel.logo-brand', ['role' => 'Admin Toko']))
             ->brandLogoHeight('2.4rem')
             ->sidebarCollapsibleOnDesktop()
             ->maxContentWidth(MaxWidth::SevenExtraLarge)
@@ -56,17 +56,17 @@ class AdminPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn () => view('filament.components.custom-panel-styles')
+                fn () => view('komponen-panel.style-panel')
             )
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
-                fn () => view('filament.components.topbar-quick-actions', ['panelId' => 'admin'])
+                fn () => view('komponen-panel.tombol-topbar', ['panelId' => 'admin'])
             )
-            ->discoverResources(in: app_path('Filament/Resources'), for: 'App\\Filament\\Resources')
-            ->discoverPages(in: app_path('Filament/Pages'), for: 'App\\Filament\\Pages')
+            ->discoverResources(in: app_path('PanelAdmin/MenuData'), for: 'App\\PanelAdmin\\MenuData')
+            ->discoverPages(in: app_path('PanelAdmin/Halaman'), for: 'App\\PanelAdmin\\Halaman')
             ->pages([
-                AdminDashboard::class,
-                WorkshopBoard::class,
+                BerandaAdminPage::class,
+                PapanBengkelPage::class,
             ])
             ->middleware([
                 EncryptCookies::class,

@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Services\ActivityLogger;
+use App\FiturLogic\CatatLogAudit;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
@@ -55,7 +55,7 @@ class StoreSetting extends Model
                 $after[$field] = $newVal;
             }
 
-            ActivityLogger::record(
+            CatatLogAudit::record(
                 action: 'settings_updated',
                 subjectType: 'StoreSetting',
                 subjectId: $setting->id,

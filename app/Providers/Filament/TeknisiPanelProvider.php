@@ -2,11 +2,11 @@
 
 namespace App\Providers\Filament;
 
-use App\Filament\Pages\Auth\TokokuLogin;
-use App\Filament\Pages\Auth\TokokuRequestPasswordReset;
-use App\Filament\Pages\Auth\TokokuResetPassword;
-use App\Filament\Resources\ServiceTicketResource;
-use App\Filament\Teknisi\Pages\WorkshopBoard;
+use App\PanelAdmin\LoginAuth\LoginStafPage;
+use App\PanelAdmin\LoginAuth\LupaPasswordPinPage;
+use App\PanelAdmin\LoginAuth\ResetPasswordPage;
+use App\PanelAdmin\MenuData\Bengkel\TiketServisResource;
+use App\PanelTeknisi\Halaman\PapanBengkelPage;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -30,12 +30,12 @@ class TeknisiPanelProvider extends PanelProvider
         return $panel
             ->id('teknisi')
             ->path('teknisi')
-            ->login(TokokuLogin::class)
-            ->passwordReset(TokokuRequestPasswordReset::class, TokokuResetPassword::class)
+            ->login(LoginStafPage::class)
+            ->passwordReset(LupaPasswordPinPage::class, ResetPasswordPage::class)
             ->spa()
             ->font('Inter')
             ->brandName('Meja Teknisi Tokoku')
-            ->brandLogo(fn () => view('filament.components.brand-logo', ['role' => 'Bengkel Teknisi']))
+            ->brandLogo(fn () => view('komponen-panel.logo-brand', ['role' => 'Bengkel Teknisi']))
             ->brandLogoHeight('2.4rem')
             ->topNavigation()
             ->maxContentWidth(MaxWidth::Full)
@@ -49,19 +49,18 @@ class TeknisiPanelProvider extends PanelProvider
             ])
             ->renderHook(
                 PanelsRenderHook::HEAD_END,
-                fn () => view('filament.components.custom-panel-styles')
+                fn () => view('komponen-panel.style-panel')
             )
             ->renderHook(
                 PanelsRenderHook::USER_MENU_BEFORE,
-                fn () => view('filament.components.topbar-quick-actions', ['panelId' => 'teknisi'])
+                fn () => view('komponen-panel.tombol-topbar', ['panelId' => 'teknisi'])
             )
             ->resources([
-                ServiceTicketResource::class,
+                TiketServisResource::class,
             ])
-            ->discoverResources(in: app_path('Filament/Teknisi/Resources'), for: 'App\\Filament\\Teknisi\\Resources')
-            ->discoverPages(in: app_path('Filament/Teknisi/Pages'), for: 'App\\Filament\\Teknisi\\Pages')
+            ->discoverPages(in: app_path('PanelTeknisi/Halaman'), for: 'App\\PanelTeknisi\\Halaman')
             ->pages([
-                WorkshopBoard::class,
+                PapanBengkelPage::class,
             ])
             ->middleware([
                 EncryptCookies::class,

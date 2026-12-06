@@ -2,7 +2,7 @@
 
 namespace App\Console\Commands;
 
-use App\Services\PcPartDatasetSyncService;
+use App\FiturLogic\SinkronPartApi;
 use Illuminate\Console\Command;
 
 class SyncPcPartsCommand extends Command
@@ -10,7 +10,7 @@ class SyncPcPartsCommand extends Command
     protected $signature = 'tokoku:sync-parts {--rate= : Kurs USD ke IDR manual (opsional)}';
     protected $description = 'Tarik ribuan komponen PC beserta harga dari API docyx/pc-part-dataset dan konversi ke Rupiah';
 
-    public function handle(PcPartDatasetSyncService $syncService): int
+    public function handle(SinkronPartApi $syncService): int
     {
         $overrideRate = $this->option('rate') ? (int) $this->option('rate') : null;
 

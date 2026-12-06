@@ -2,11 +2,11 @@
 
 namespace Tests\Feature;
 
-use App\Filament\Pages\Auth\TokokuLogin;
-use App\Filament\Pages\Auth\TokokuRequestPasswordReset;
-use App\Filament\Pages\Auth\TokokuResetPassword;
-use App\Livewire\PcBuilderWorkbench;
-use App\Livewire\ServiceCenterPage;
+use App\PanelAdmin\LoginAuth\LoginStafPage;
+use App\PanelAdmin\LoginAuth\LupaPasswordPinPage;
+use App\PanelAdmin\LoginAuth\ResetPasswordPage;
+use App\WebPublik\RakitPcPage;
+use App\WebPublik\LayananServisPage;
 use App\Models\PcCatalogPart;
 use App\Models\Product;
 use App\Models\ServiceTicket;
@@ -39,7 +39,7 @@ class TokokuProductionHardeningTest extends TestCase
     {
         $initialCount = ServiceTicket::query()->count();
 
-        Livewire::test(ServiceCenterPage::class)
+        Livewire::test(LayananServisPage::class)
             ->set('customerName', 'Pelanggan Tanggal Lama')
             ->set('customerPhone', '081234567890')
             ->set('deviceType', 'PC Rakitan Desktop')
@@ -50,7 +50,7 @@ class TokokuProductionHardeningTest extends TestCase
             ->call('submitBooking')
             ->assertHasErrors(['preferredDate']);
 
-        Livewire::test(ServiceCenterPage::class)
+        Livewire::test(LayananServisPage::class)
             ->set('websiteUrl', 'https://spam-bot.example.com')
             ->set('customerName', 'Bot Otomatis')
             ->set('customerPhone', '081299998888')
@@ -70,7 +70,7 @@ class TokokuProductionHardeningTest extends TestCase
         RateLimiter::clear('tokoku:lookup-ticket:127.0.0.1:SRV-202611-0001');
         RateLimiter::clear('tokoku:booking:127.0.0.1');
 
-        $component = Livewire::test(ServiceCenterPage::class)
+        $component = Livewire::test(LayananServisPage::class)
             ->set('ticketInput', 'SRV-202611-0001')
             ->set('pinInput', '0000');
 
@@ -82,7 +82,7 @@ class TokokuProductionHardeningTest extends TestCase
             ->assertSee('Terlalu banyak percobaan verifikasi PIN');
 
         for ($b = 1; $b <= 3; $b++) {
-            Livewire::test(ServiceCenterPage::class)
+            Livewire::test(LayananServisPage::class)
                 ->set('customerName', "Pelanggan {$b}")
                 ->set('customerPhone', "08137777000{$b}")
                 ->set('deviceType', 'Laptop Gaming / Kerja')
@@ -94,7 +94,7 @@ class TokokuProductionHardeningTest extends TestCase
                 ->assertHasNoErrors();
         }
 
-        Livewire::test(ServiceCenterPage::class)
+        Livewire::test(LayananServisPage::class)
             ->set('customerName', 'Pelanggan Keempat')
             ->set('customerPhone', '081377770004')
             ->set('deviceType', 'Laptop Gaming / Kerja')
@@ -201,7 +201,7 @@ class TokokuProductionHardeningTest extends TestCase
             ]
         );
 
-        Livewire::test(PcBuilderWorkbench::class)
+        Livewire::test(RakitPcPage::class)
             ->call('chooseComponent', 'cpu', $catalogCpu->id)
             ->assertSee('Ready di Stok Toko');
     }
@@ -236,7 +236,7 @@ class TokokuProductionHardeningTest extends TestCase
                 ->push(['success' => true], 200),
         ]);
 
-        Livewire::test(TokokuLogin::class)
+        Livewire::test(LoginStafPage::class)
             ->set('email', 'admin@tokoku.local')
             ->set('password', 'admin123')
             ->set('recaptchaToken', '')
@@ -245,7 +245,7 @@ class TokokuProductionHardeningTest extends TestCase
 
         $this->assertGuest();
 
-        Livewire::test(TokokuLogin::class)
+        Livewire::test(LoginStafPage::class)
             ->set('email', 'admin@tokoku.local')
             ->set('password', 'admin123')
             ->set('recaptchaToken', 'rejected-token')
@@ -254,7 +254,7 @@ class TokokuProductionHardeningTest extends TestCase
 
         $this->assertGuest();
 
-        Livewire::test(TokokuLogin::class)
+        Livewire::test(LoginStafPage::class)
             ->call('fillLocalDemoAccount')
             ->set('recaptchaToken', 'valid-google-token')
             ->call('authenticate')
@@ -288,7 +288,7 @@ class TokokuProductionHardeningTest extends TestCase
         Filament::setCurrentPanel(Filament::getPanel('admin'));
         $admin = User::query()->where('email', 'admin@tokoku.local')->firstOrFail();
 
-        Livewire::test(TokokuRequestPasswordReset::class)
+        Livewire::test(LupaPasswordPinPage::class)
             ->set('email', 'admin@tokoku.local')
             ->set('recoveryPin', '000000')
             ->set('recaptchaToken', 'valid-google-token')
@@ -296,7 +296,7 @@ class TokokuProductionHardeningTest extends TestCase
             ->assertHasErrors(['recoveryPin'])
             ->assertSet('verifiedUserId', null);
 
-        Livewire::test(TokokuRequestPasswordReset::class)
+        Livewire::test(LupaPasswordPinPage::class)
             ->call('fillLocalDemoRecovery')
             ->set('recaptchaToken', 'valid-google-token')
             ->call('verifyPinAndProceed')
@@ -313,7 +313,7 @@ class TokokuProductionHardeningTest extends TestCase
         Filament::setCurrentPanel(Filament::getPanel('teknisi'));
         $tech = User::query()->where('email', 'teknisi@tokoku.local')->firstOrFail();
 
-        Livewire::test(TokokuRequestPasswordReset::class)
+        Livewire::test(LupaPasswordPinPage::class)
             ->set('email', 'teknisi@tokoku.local')
             ->set('recoveryPin', 'DARURAT-TOKO-99')
             ->set('recaptchaToken', 'valid-google-token')

@@ -11,7 +11,7 @@ use App\Models\ServiceTicket;
 use App\Models\ServiceTicketLog;
 use App\Models\StoreSetting;
 use App\Models\User;
-use App\Services\PcCompatibilityService;
+use App\FiturLogic\CekKompatibilitasPc;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -611,7 +611,7 @@ class DatabaseSeeder extends Seeder
             ]
         );
 
-        $compat = new PcCompatibilityService();
+        $compat = new CekKompatibilitasPc();
         $fallbackCatalogSeeds = [
             ['external_key' => 'seed-cpu-budget', 'slot' => 'cpu', 'name' => 'AMD Ryzen 5 5500', 'brand' => 'AMD', 'price_usd' => 84, 'estimated_price_idr' => 1495000, 'price_tier' => 'budget', 'spec_summary' => 'Soket AM4 | 6 Core | 4.2 GHz | Tanpa iGPU', 'compatibility_specs' => ['socket' => 'AM4', 'tdp_watt' => 65, 'has_igpu' => false]],
             ['external_key' => 'seed-cpu-mid', 'slot' => 'cpu', 'name' => 'AMD Ryzen 5 7600', 'brand' => 'AMD', 'price_usd' => 188, 'estimated_price_idr' => 3380000, 'price_tier' => 'mid', 'spec_summary' => 'Soket AM5 | 6 Core | 5.1 GHz | iGPU Radeon', 'compatibility_specs' => ['socket' => 'AM5', 'tdp_watt' => 65, 'has_igpu' => true]],

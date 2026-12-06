@@ -2,7 +2,7 @@
 
 namespace App\Models;
 
-use App\Services\SparepartInventoryService;
+use App\FiturLogic\StokSparepartBengkel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
@@ -49,7 +49,7 @@ class ServiceTicketPart extends Model
             $snapshot = $part->previousInventorySnapshot ?? ['product_id' => null, 'deducted_qty' => 0];
             $part->previousInventorySnapshot = null;
 
-            app(SparepartInventoryService::class)->reconcileSavedPart(
+            app(StokSparepartBengkel::class)->reconcileSavedPart(
                 $part,
                 $snapshot['product_id'],
                 $snapshot['deducted_qty']
@@ -59,7 +59,7 @@ class ServiceTicketPart extends Model
         });
 
         static::deleted(function (self $part) {
-            app(SparepartInventoryService::class)->releaseDeletedPart($part);
+            app(StokSparepartBengkel::class)->releaseDeletedPart($part);
             $part->ticket?->recalculateTotals();
         });
     }

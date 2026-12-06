@@ -51,3 +51,7 @@ php artisan serve
 ```bash
 php artisan test
 ```
+
+## Panduan Struktur Folder
+
+Untuk peta lengkap lokasi file tampilan (`Blade`/`CSS`) dan logika (`PHP`) berbahasa Indonesia campuran Inggris saat ingin mengedit kode, lihat [PANDUAN_FOLDER.md](PANDUAN_FOLDER.md).
