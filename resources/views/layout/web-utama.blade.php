@@ -261,6 +261,12 @@
                     Alpine.store('tokoku').syncTheme();
                     Alpine.store('tokoku').closeOverlays();
                 }
+                var mainEl = document.getElementById('konten-utama');
+                if (mainEl) {
+                    mainEl.classList.remove('tk-page-enter');
+                    void mainEl.offsetWidth;
+                    mainEl.classList.add('tk-page-enter');
+                }
             });
         })();
     </script>
@@ -380,7 +386,7 @@
         </div>
     </header>
 
-    <main id="konten-utama" class="flex-1">
+    <main id="konten-utama" class="flex-1 tk-page-enter">
         {{ $slot }}
     </main>
 
@@ -470,10 +476,19 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-bandingkan-barang"
-        class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-slate-950/75 no-print"
+        class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-5 bg-slate-950/75 tk-overlay-backdrop no-print"
         @click.self="$store.tokoku.compareModalOpen = false"
     >
-        <div class="surface-card rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden">
+        <div
+            x-show="$store.tokoku.compareModalOpen"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 translate-y-6 sm:translate-y-2 sm:scale-95"
+            x-transition:enter-end="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 translate-y-0 sm:scale-100"
+            x-transition:leave-end="opacity-0 translate-y-6 sm:translate-y-2 sm:scale-95"
+            class="surface-card rounded-t-2xl sm:rounded-2xl w-full max-w-5xl max-h-[90dvh] flex flex-col overflow-hidden"
+        >
             <div class="p-4 sm:p-5 border-b border-[var(--border-default)] flex items-center justify-between gap-3">
                 <div>
                     <h2 id="judul-bandingkan-barang" class="font-display font-bold text-lg">Perbandingan Barang Berdampingan</h2>
@@ -557,7 +572,7 @@
                 href="{{ route('home') }}"
                 wire:navigate
                 @if(request()->routeIs('home') || request()->routeIs('product.show')) aria-current="page" @endif
-                class="min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] {{ request()->routeIs('home') || request()->routeIs('product.show') ? 'btn-ghost-active' : 'text-muted-ink font-medium' }}"
+                class="tk-bottom-item min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] {{ request()->routeIs('home') || request()->routeIs('product.show') ? 'btn-ghost-active' : 'text-muted-ink font-medium' }}"
             >
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M3 9.5L12 4l9 5.5v9a1.5 1.5 0 01-1.5 1.5h-15A1.5 1.5 0 013 18.5v-9z" />
@@ -569,7 +584,7 @@
                 href="{{ route('pc-builder') }}"
                 wire:navigate
                 @if(request()->routeIs('pc-builder')) aria-current="page" @endif
-                class="min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] {{ request()->routeIs('pc-builder') ? 'btn-ghost-active' : 'text-muted-ink font-medium' }}"
+                class="tk-bottom-item min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] {{ request()->routeIs('pc-builder') ? 'btn-ghost-active' : 'text-muted-ink font-medium' }}"
             >
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
@@ -581,7 +596,7 @@
                 href="{{ route('service.index') }}"
                 wire:navigate
                 @if(request()->routeIs('service.index')) aria-current="page" @endif
-                class="min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] {{ request()->routeIs('service.index') ? 'btn-ghost-active' : 'text-muted-ink font-medium' }}"
+                class="tk-bottom-item min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] {{ request()->routeIs('service.index') ? 'btn-ghost-active' : 'text-muted-ink font-medium' }}"
             >
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17L17.25 21A2.652 2.652 0 0021 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 11-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 004.486-6.336l-3.276 3.277a3.004 3.004 0 01-2.25-2.25l3.276-3.276a4.5 4.5 0 00-6.336 4.486c.091 1.076-.071 2.264-.904 2.95l-.102.085" />
@@ -594,7 +609,7 @@
                 @click="$store.tokoku.mobileSheetOpen = !$store.tokoku.mobileSheetOpen"
                 :aria-expanded="$store.tokoku.mobileSheetOpen.toString()"
                 aria-controls="sheet-menu-seluler"
-                class="min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] cursor-pointer"
+                class="tk-bottom-item min-h-12 rounded-lg flex flex-col items-center justify-center gap-0.5 text-[11px] cursor-pointer"
                 :class="$store.tokoku.mobileSheetOpen ? 'btn-ghost-active' : 'text-muted-ink font-medium'"
             >
                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -617,7 +632,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-barang-tersimpan"
-        class="fixed inset-0 z-50 flex justify-end bg-slate-950/60 no-print"
+        class="fixed inset-0 z-50 flex justify-end bg-slate-950/60 tk-overlay-backdrop no-print"
         @click.self="$store.tokoku.savedDrawerOpen = false"
     >
         <div
@@ -693,7 +708,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-sheet-seluler"
-        class="md:hidden fixed inset-0 z-50 flex items-end bg-slate-950/60 no-print"
+        class="md:hidden fixed inset-0 z-50 flex items-end bg-slate-950/60 tk-overlay-backdrop no-print"
         @click.self="$store.tokoku.mobileSheetOpen = false"
     >
         <div
@@ -766,7 +781,7 @@
         role="dialog"
         aria-modal="true"
         aria-labelledby="judul-panduan-pwa"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 no-print"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 tk-overlay-backdrop no-print"
         @click.self="$store.tokoku.installGuideOpen = false"
     >
         <div
@@ -821,12 +836,12 @@
         <template x-for="toast in $store.tokoku.toasts" :key="toast.id">
             <div
                 x-transition:enter="transition ease-out duration-200"
-                x-transition:enter-start="opacity-0 translate-y-2"
-                x-transition:enter-end="opacity-100 translate-y-0"
+                x-transition:enter-start="opacity-0 translate-y-2 scale-95"
+                x-transition:enter-end="opacity-100 translate-y-0 scale-100"
                 x-transition:leave="transition ease-in duration-150"
-                x-transition:leave-start="opacity-100 translate-y-0"
-                x-transition:leave-end="opacity-0 translate-y-2"
-                class="toast-item px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold pointer-events-auto max-w-xs"
+                x-transition:leave-start="opacity-100 translate-y-0 scale-100"
+                x-transition:leave-end="opacity-0 translate-y-2 scale-95"
+                class="toast-item px-4 py-3 rounded-xl text-xs sm:text-sm font-semibold pointer-events-auto max-w-xs"
                 x-text="toast.message"
             ></div>
         </template>

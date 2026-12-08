@@ -47,7 +47,7 @@
             </div>
         @endif
 
-        <form wire:submit="verifyPinAndProceed" class="tk-auth-form" novalidate>
+        <form wire:key="pin-step-1" wire:submit="verifyPinAndProceed" class="tk-auth-form tk-anim-enter" novalidate>
             <div>
                 <label for="reset-email" class="tk-label">Alamat Email Staf</label>
                 <div class="tk-auth-input-wrap">
@@ -149,7 +149,7 @@
             </div>
         </form>
     @else
-        <form wire:submit="saveNewPassword" class="tk-auth-form" novalidate>
+        <form wire:key="pin-step-2" wire:submit="saveNewPassword" class="tk-auth-form tk-anim-enter" novalidate>
             <div>
                 <label for="verified-new-pw" class="tk-label">Kata Sandi Baru</label>
                 <div class="tk-auth-input-wrap">
@@ -197,7 +197,18 @@
                         <span>Konfirmasi cocok</span>
                     </span>
                 </div>
-                <div x-show="capsOn" x-cloak class="tk-caps-warn" role="status">
+                <div
+                    x-show="capsOn"
+                    x-cloak
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="opacity-0 -translate-y-1 scale-95"
+                    x-transition:enter-end="opacity-100 translate-y-0 scale-100"
+                    x-transition:leave="transition ease-in duration-100"
+                    x-transition:leave-start="opacity-100"
+                    x-transition:leave-end="opacity-0"
+                    class="tk-caps-warn"
+                    role="status"
+                >
                     <span>Caps Lock sedang aktif</span>
                 </div>
                 @error('newPassword')

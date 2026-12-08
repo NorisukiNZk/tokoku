@@ -704,10 +704,10 @@
             role="dialog"
             aria-modal="true"
             aria-labelledby="judul-dialog-komponen"
-            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/75 no-print"
+            class="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-slate-950/75 tk-overlay-backdrop tk-backdrop-in no-print"
             @click.self="$wire.closeSlotPicker()"
         >
-            <div class="surface-card rounded-t-2xl sm:rounded-2xl w-full max-w-4xl max-h-[92dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden">
+            <div class="surface-card tk-dialog-pop rounded-t-2xl sm:rounded-2xl w-full max-w-4xl max-h-[92dvh] sm:max-h-[90dvh] flex flex-col overflow-hidden">
                 <div class="p-3.5 sm:p-5 border-b border-[var(--border-default)] flex items-center justify-between gap-3">
                     <div class="min-w-0">
                         <h2 id="judul-dialog-komponen" class="font-display font-bold text-sm sm:text-lg truncate">

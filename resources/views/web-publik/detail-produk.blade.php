@@ -71,7 +71,7 @@
                         <button
                             type="button"
                             wire:click="selectImage('{{ $imgUrl }}')"
-                            class="w-20 h-16 rounded-lg overflow-hidden border-2 cursor-pointer transition-colors {{ $activeImage === $imgUrl ? 'border-[var(--accent)]' : 'border-[var(--border-default)]' }}"
+                            class="tk-thumb-btn w-20 h-16 rounded-lg overflow-hidden border-2 cursor-pointer {{ $activeImage === $imgUrl ? 'border-[var(--accent)]' : 'border-[var(--border-default)]' }}"
                             aria-label="Lihat foto {{ $index + 1 }}"
                         >
                             <img src="{{ $imgUrl }}" alt="" class="w-full h-full object-cover">
@@ -267,10 +267,19 @@
             role="dialog"
             aria-modal="true"
             aria-label="Pratinjau foto ukuran penuh"
-            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 no-print"
+            class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 tk-overlay-backdrop no-print"
             @click.self="zoomOpen = false"
         >
-            <div class="relative max-w-4xl w-full flex flex-col items-end gap-3">
+            <div
+                x-show="zoomOpen"
+                x-transition:enter="transition ease-out duration-200"
+                x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+                x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+                x-transition:leave="transition ease-in duration-150"
+                x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+                x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+                class="relative max-w-4xl w-full flex flex-col items-end gap-3"
+            >
                 <button type="button" @click="zoomOpen = false" class="btn-secondary min-h-11 px-4 rounded-lg text-sm cursor-pointer">
                     Tutup (Esc)
                 </button>

@@ -842,6 +842,13 @@
         gap: 0.75rem;
         padding: 0.72rem 1rem;
         border-bottom: 1px solid #293548;
+        transition: background-color 150ms ease;
+    }
+
+    @media (hover: hover) {
+        .tk-auth-ledger-row:hover {
+            background-color: #243247;
+        }
     }
 
     .tk-auth-ledger-row:last-child {
@@ -1293,8 +1300,12 @@
         transition: background-color 150ms ease, transform 120ms ease;
     }
 
-    .tk-auth-submit:hover:not(:disabled) {
-        background-color: var(--tk-accent-hover);
+    @media (hover: hover) {
+        .tk-auth-submit:hover:not(:disabled) {
+            background-color: var(--tk-accent-hover);
+            transform: translate3d(0, -1px, 0);
+            box-shadow: 0 8px 18px -8px rgba(194, 65, 12, 0.42);
+        }
     }
 
     .tk-auth-submit:active:not(:disabled) {
@@ -1418,18 +1429,71 @@
         }
     }
 
+    @view-transition {
+        navigation: auto;
+    }
+
     @keyframes tk-backdrop-in {
         from { opacity: 0; }
         to { opacity: 1; }
     }
 
-    @keyframes tk-pulse-ring {
-        0%, 100% { opacity: 1; transform: scale(1); }
-        50% { opacity: 0.45; transform: scale(1.22); }
+    @keyframes tk-slide-from-right {
+        from {
+            opacity: 0;
+            transform: translate3d(12px, 0, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @keyframes tk-slide-from-left {
+        from {
+            opacity: 0;
+            transform: translate3d(-12px, 0, 0);
+        }
+        to {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    }
+
+    @keyframes tk-bar-grow {
+        from {
+            opacity: 0.35;
+            transform: scaleY(0);
+        }
+        to {
+            opacity: 1;
+            transform: scaleY(1);
+        }
     }
 
     .tk-anim-enter {
-        animation: tk-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: tk-enter 220ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tk-tab-slide-right {
+        animation: tk-slide-from-right 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tk-tab-slide-left {
+        animation: tk-slide-from-left 200ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .tk-chart-bar {
+        transform-box: fill-box;
+        transform-origin: bottom center;
+        animation: tk-bar-grow 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+        transition: filter 150ms ease;
+    }
+
+    @media (hover: hover) {
+        .tk-chart-bar:hover {
+            filter: brightness(1.12);
+        }
     }
 
     .tk-delay-1 { animation-delay: 35ms; }
@@ -1438,20 +1502,22 @@
     .tk-delay-4 { animation-delay: 140ms; }
 
     .tk-modal-backdrop {
+        backdrop-filter: blur(4px);
+        -webkit-backdrop-filter: blur(4px);
         animation: tk-backdrop-in 160ms ease-out both;
     }
 
     .tk-drawer {
-        animation: tk-drawer-in 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        animation: tk-drawer-in 230ms cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .tk-live-dot {
-        width: 0.5rem;
-        height: 0.5rem;
+        width: 0.52rem;
+        height: 0.52rem;
         border-radius: 999px;
         background-color: #EF4444;
+        box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2);
         display: inline-block;
-        animation: tk-pulse-ring 1.8s ease-in-out infinite;
     }
 
     .tk-cmd-banner {
@@ -1593,6 +1659,7 @@
     }
 
     .tk-seg-tabs {
+        position: relative;
         display: flex;
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1610,7 +1677,23 @@
         display: none;
     }
 
+    .tk-seg-glider {
+        position: absolute;
+        top: 0.32rem;
+        bottom: 0.32rem;
+        left: 0;
+        border-radius: 0.6rem;
+        background-color: var(--tk-surface);
+        border: 1px solid var(--tk-border-strong);
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        pointer-events: none;
+        z-index: 0;
+        transition: transform 230ms cubic-bezier(0.22, 1, 0.36, 1), width 230ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+    }
+
     .tk-seg-btn {
+        position: relative;
+        z-index: 1;
         display: inline-flex;
         align-items: center;
         flex-shrink: 0;
@@ -1638,6 +1721,14 @@
         border-color: var(--tk-border-strong);
         font-weight: 700;
         box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+    }
+
+    .tk-seg-btn-glided-active {
+        background-color: transparent;
+        border-color: transparent;
+        box-shadow: none;
+        color: var(--tk-ink);
+        font-weight: 700;
     }
 
     .tk-clean-table {
@@ -1728,6 +1819,7 @@
     }
 
     .tk-mobile-lane-bar {
+        position: relative;
         display: flex;
         flex-wrap: nowrap;
         overflow-x: auto;
@@ -1833,15 +1925,18 @@
         .tk-auth-card,
         .tk-modal-backdrop,
         .tk-drawer,
-        .tk-live-dot,
-        .tk-spinner {
+        .tk-spinner,
+        .tk-tab-slide-right,
+        .tk-tab-slide-left,
+        .tk-chart-bar {
             animation: none !important;
         }
         .tk-kpi-card,
         .tk-lane-card,
         .tk-btn,
         .tk-cmd-btn-accent,
-        .tk-auth-submit {
+        .tk-auth-submit,
+        .tk-seg-glider {
             transition: none !important;
             transform: none !important;
         }

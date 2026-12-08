@@ -14,7 +14,33 @@
 @endphp
 <x-filament-panels::page>
     <div
-        x-data="{ mobileLane: 'intake' }"
+        x-data="{
+            mobileLane: 'intake',
+            gliderX: 0,
+            gliderW: 0,
+            gliderReady: false,
+            pickLane(key, el) {
+                this.mobileLane = key;
+                if (el) {
+                    this.gliderX = el.offsetLeft;
+                    this.gliderW = el.offsetWidth;
+                    this.gliderReady = true;
+                    el.scrollIntoView({ behavior: 'smooth', inline: 'nearest', block: 'nearest' });
+                }
+            },
+            syncLaneGlider() {
+                this.$nextTick(() => {
+                    const el = this.$refs['lane_' + this.mobileLane];
+                    if (el && el.offsetWidth > 0) {
+                        this.gliderX = el.offsetLeft;
+                        this.gliderW = el.offsetWidth;
+                        this.gliderReady = true;
+                    }
+                });
+            }
+        }"
+        x-init="syncLaneGlider()"
+        @resize.window="syncLaneGlider()"
         @keydown.escape.window="$wire.closeQuickWorkbench()"
         class="tk-stack"
     >
@@ -84,14 +110,20 @@
 
         {{-- MOBILE LANE SWITCHER TABS (< 768px ONLY: Zero endless vertical scrolling!) --}}
         <div role="tablist" aria-label="Pilih Lajur Antrean di HP" class="tk-mobile-lane-bar">
+            <span
+                class="tk-seg-glider"
+                aria-hidden="true"
+                :style="'width:' + gliderW + 'px; transform: translate3d(' + gliderX + 'px, 0, 0); opacity:' + (gliderReady ? 1 : 0)"
+            ></span>
             @foreach($lanes as $mKey => $mLane)
                 <button
                     type="button"
                     role="tab"
+                    x-ref="lane_{{ $mKey }}"
                     :aria-selected="(mobileLane === '{{ $mKey }}').toString()"
-                    @click="mobileLane = '{{ $mKey }}'"
+                    @click="pickLane('{{ $mKey }}', $el)"
                     class="tk-seg-btn"
-                    :class="mobileLane === '{{ $mKey }}' ? 'tk-seg-btn-active' : ''"
+                    :class="mobileLane === '{{ $mKey }}' ? (gliderReady ? 'tk-seg-btn-glided-active' : 'tk-seg-btn-active') : ''"
                     style="flex-shrink: 0;"
                 >
                     <span style="width: 0.45rem; height: 0.45rem; border-radius: 999px; background-color: {{ $laneAccentColors[$mKey] ?? '#FB923C' }};" aria-hidden="true"></span>

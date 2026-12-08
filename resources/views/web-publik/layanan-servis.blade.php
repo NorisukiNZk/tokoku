@@ -66,7 +66,7 @@
     @endif
 
     @if($activeTab === 'booking')
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+        <div wire:key="servis-tab-booking" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start tk-panel-reveal">
             <section aria-labelledby="judul-paket-servis" class="lg:col-span-5 space-y-3.5">
                 <div class="space-y-1">
                     <h2 id="judul-paket-servis" class="text-lg font-bold">Pilih Paket Layanan</h2>
@@ -76,7 +76,7 @@
                 </div>
 
                 @foreach($packages as $pkg)
-                    <div class="surface-card rounded-xl p-4 sm:p-5 space-y-3 {{ $servicePackageId === $pkg->id ? 'ring-2 ring-[var(--accent)]' : '' }}">
+                    <div class="surface-card tk-service-card rounded-xl p-4 sm:p-5 space-y-3 {{ $servicePackageId === $pkg->id ? 'ring-2 ring-[var(--accent)]' : '' }}">
                         <div class="flex items-center justify-between gap-2 text-xs text-muted-ink">
                             <span class="badge-accent-soft px-2.5 py-0.5 rounded-md font-semibold">{{ $pkg->category_label }}</span>
                             <span>Estimasi {{ $pkg->estimated_duration }}</span>
@@ -194,7 +194,7 @@
             </section>
         </div>
     @else
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start no-print">
+        <div wire:key="servis-tab-tracking" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start no-print tk-panel-reveal">
             <div class="lg:col-span-4 surface-card rounded-xl p-5 sm:p-6 space-y-4">
                 <div class="space-y-1">
                     <h2 class="text-lg font-bold">Cek Nomor Tiket Servis</h2>
@@ -588,16 +588,28 @@
     <div
         x-show="zoomPhotoUrl"
         x-cloak
-        x-transition:enter="transition ease-out duration-150"
+        x-transition:enter="transition ease-out duration-200"
         x-transition:enter-start="opacity-0"
         x-transition:enter-end="opacity-100"
+        x-transition:leave="transition ease-in duration-150"
+        x-transition:leave-start="opacity-100"
+        x-transition:leave-end="opacity-0"
         role="dialog"
         aria-modal="true"
         aria-label="Pratinjau foto dokumentasi servis"
-        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 no-print"
+        class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/85 tk-overlay-backdrop no-print"
         @click.self="zoomPhotoUrl = null"
     >
-        <div class="max-w-4xl w-full flex flex-col gap-3">
+        <div
+            x-show="zoomPhotoUrl"
+            x-transition:enter="transition ease-out duration-200"
+            x-transition:enter-start="opacity-0 scale-95 translate-y-2"
+            x-transition:enter-end="opacity-100 scale-100 translate-y-0"
+            x-transition:leave="transition ease-in duration-150"
+            x-transition:leave-start="opacity-100 scale-100 translate-y-0"
+            x-transition:leave-end="opacity-0 scale-95 translate-y-2"
+            class="max-w-4xl w-full flex flex-col gap-3"
+        >
             <div class="flex items-center justify-between gap-3">
                 <p class="text-xs sm:text-sm font-semibold text-white truncate" x-text="zoomPhotoCaption"></p>
                 <button type="button" @click="zoomPhotoUrl = null" class="btn-secondary min-h-11 px-4 rounded-lg text-sm shrink-0 cursor-pointer">

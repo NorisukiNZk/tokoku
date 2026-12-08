@@ -142,7 +142,7 @@
                     $barW = min(46, max(20, $slotW * 0.56));
                 @endphp
 
-                <div style="width: 100%; overflow-x: auto;">
+                <div wire:key="report-chart-{{ $period }}" style="width: 100%; overflow-x: auto;">
                     <svg viewBox="0 0 {{ $svgW }} {{ $svgH }}" style="width: 100%; min-width: 20rem; height: auto; display: block;" role="img" aria-label="Grafik batang omzet bengkel untuk periode {{ $periodLabel }}">
                         {{-- Horizontal Gridlines --}}
                         @foreach([0, 0.5, 1] as $ratio)
@@ -170,10 +170,10 @@
                                 <title>{{ $bucket['label'] }}: Total Rp {{ number_format($bucket['total'], 0, ',', '.') }} (Jasa Rp {{ number_format($bucket['service_fee'], 0, ',', '.') }}, Part Rp {{ number_format($bucket['parts_total'], 0, ',', '.') }}, {{ $bucket['count'] }} unit)</title>
                                 @if($bucket['total'] > 0)
                                     @if($serviceH > 0)
-                                        <rect x="{{ $x }}" y="{{ $serviceY }}" width="{{ $barW }}" height="{{ $serviceH }}" rx="4" fill="var(--tk-accent)" />
+                                        <rect class="tk-chart-bar" style="animation-delay: {{ $index * 40 }}ms;" x="{{ $x }}" y="{{ $serviceY }}" width="{{ $barW }}" height="{{ $serviceH }}" rx="4" fill="var(--tk-accent)" />
                                     @endif
                                     @if($partsH > 0)
-                                        <rect x="{{ $x }}" y="{{ $partsY }}" width="{{ $barW }}" height="{{ $partsH }}" rx="4" fill="#0284C7" />
+                                        <rect class="tk-chart-bar" style="animation-delay: {{ ($index * 40) + 60 }}ms;" x="{{ $x }}" y="{{ $partsY }}" width="{{ $barW }}" height="{{ $partsH }}" rx="4" fill="#0284C7" />
                                     @endif
                                     <text x="{{ $cx }}" y="{{ max(14, $partsY - 6) }}" text-anchor="middle" fill="var(--tk-ink)" font-size="10.5" font-weight="700" font-family="Inter, sans-serif">
                                         {{ $formatCompactRp($bucket['total']) }}

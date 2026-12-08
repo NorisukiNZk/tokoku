@@ -1,6 +1,36 @@
 <x-filament-panels::page>
     <div
-        x-data="{ activeWorkspace: 'servis' }"
+        x-data="{
+            activeWorkspace: 'servis',
+            tabOrder: ['servis', 'stok', 'rakitan'],
+            tabDir: 'right',
+            gliderX: 0,
+            gliderW: 0,
+            gliderReady: false,
+            selectTab(tab, el) {
+                if (this.activeWorkspace !== tab) {
+                    const oldIdx = this.tabOrder.indexOf(this.activeWorkspace);
+                    const newIdx = this.tabOrder.indexOf(tab);
+                    this.tabDir = newIdx >= oldIdx ? 'right' : 'left';
+                    this.activeWorkspace = tab;
+                }
+                this.moveGlider(el);
+            },
+            moveGlider(el) {
+                if (!el) return;
+                this.gliderX = el.offsetLeft;
+                this.gliderW = el.offsetWidth;
+                this.gliderReady = true;
+            },
+            syncGlider() {
+                this.$nextTick(() => {
+                    const el = this.$refs['tab_' + this.activeWorkspace];
+                    this.moveGlider(el);
+                });
+            }
+        }"
+        x-init="syncGlider()"
+        @resize.window="syncGlider()"
         class="tk-stack"
     >
         {{-- 1. UNIFIED DARK COMMAND BANNER (No double header!) --}}
@@ -87,13 +117,19 @@
         <section aria-label="Meja Kerja Utama Admin" class="tk-panel tk-anim-enter tk-delay-3" style="display: flex; flex-direction: column; gap: 1.15rem;">
             <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.85rem;">
                 <div role="tablist" aria-label="Pilih Fokus Pekerjaan" class="tk-seg-tabs">
+                    <span
+                        class="tk-seg-glider"
+                        aria-hidden="true"
+                        :style="'width:' + gliderW + 'px; transform: translate3d(' + gliderX + 'px, 0, 0); opacity:' + (gliderReady ? 1 : 0)"
+                    ></span>
                     <button
                         type="button"
                         role="tab"
+                        x-ref="tab_servis"
                         :aria-selected="(activeWorkspace === 'servis').toString()"
-                        @click="activeWorkspace = 'servis'"
+                        @click="selectTab('servis', $el)"
                         class="tk-seg-btn"
-                        :class="activeWorkspace === 'servis' ? 'tk-seg-btn-active' : ''"
+                        :class="activeWorkspace === 'servis' ? (gliderReady ? 'tk-seg-btn-glided-active' : 'tk-seg-btn-active') : ''"
                     >
                         <span>Antrean Servis</span>
                         <span class="tk-count-pill">{{ $tickets->count() }}</span>
@@ -102,10 +138,11 @@
                     <button
                         type="button"
                         role="tab"
+                        x-ref="tab_stok"
                         :aria-selected="(activeWorkspace === 'stok').toString()"
-                        @click="activeWorkspace = 'stok'"
+                        @click="selectTab('stok', $el)"
                         class="tk-seg-btn"
-                        :class="activeWorkspace === 'stok' ? 'tk-seg-btn-active' : ''"
+                        :class="activeWorkspace === 'stok' ? (gliderReady ? 'tk-seg-btn-glided-active' : 'tk-seg-btn-active') : ''"
                     >
                         <span>Kontrol Cepat Stok</span>
                         <span class="tk-count-pill">{{ $products->count() }}</span>
@@ -114,10 +151,11 @@
                     <button
                         type="button"
                         role="tab"
+                        x-ref="tab_rakitan"
                         :aria-selected="(activeWorkspace === 'rakitan').toString()"
-                        @click="activeWorkspace = 'rakitan'"
+                        @click="selectTab('rakitan', $el)"
                         class="tk-seg-btn"
-                        :class="activeWorkspace === 'rakitan' ? 'tk-seg-btn-active' : ''"
+                        :class="activeWorkspace === 'rakitan' ? (gliderReady ? 'tk-seg-btn-glided-active' : 'tk-seg-btn-active') : ''"
                     >
                         <span>Simulasi Rakitan Masuk</span>
                         <span class="tk-count-pill">{{ $recentBuilds->count() }}</span>
@@ -155,9 +193,7 @@
             {{-- TAB 1: ANTREAN SERVIS (Full-width clean rows, zero squishing) --}}
             <div
                 x-show="activeWorkspace === 'servis'"
-                x-transition:enter="transition ease-out duration-150"
-                x-transition:enter-start="opacity-0 translate-y-1"
-                x-transition:enter-end="opacity-100 translate-y-0"
+                :class="tabDir === 'right' ? 'tk-tab-slide-right' : 'tk-tab-slide-left'"
             >
                 @if($tickets->isEmpty())
                     <div class="tk-empty">
@@ -225,9 +261,7 @@
             <div
                 x-show="activeWorkspace === 'stok'"
                 x-cloak
-                x-transition:enter="transition ease-out duration-150"
-                x-transition:enter-start="opacity-0 translate-y-1"
-                x-transition:enter-end="opacity-100 translate-y-0"
+                :class="tabDir === 'right' ? 'tk-tab-slide-right' : 'tk-tab-slide-left'"
             >
                 @if($products->isEmpty())
                     <div class="tk-empty">
@@ -271,9 +305,7 @@
             <div
                 x-show="activeWorkspace === 'rakitan'"
                 x-cloak
-                x-transition:enter="transition ease-out duration-150"
-                x-transition:enter-start="opacity-0 translate-y-1"
-                x-transition:enter-end="opacity-100 translate-y-0"
+                :class="tabDir === 'right' ? 'tk-tab-slide-right' : 'tk-tab-slide-left'"
             >
                 @if($recentBuilds->isEmpty())
                     <div class="tk-empty">
