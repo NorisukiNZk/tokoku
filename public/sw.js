@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tokoku-pwa-v3';
+const CACHE_NAME = 'tokoku-pwa-v4';
 const PRECACHE_URLS = [
     '/offline.html',
     '/manifest.webmanifest',
@@ -46,20 +46,10 @@ self.addEventListener('fetch', (event) => {
         return;
     }
 
+    // Never cache dynamic HTML pages because they embed per-session CSRF tokens and Livewire snapshots.
     if (request.mode === 'navigate') {
         event.respondWith(
-            fetch(request)
-                .then((response) => {
-                    if (response.ok) {
-                        const copy = response.clone();
-                        caches.open(CACHE_NAME).then((cache) => cache.put(request, copy));
-                    }
-                    return response;
-                })
-                .catch(async () => {
-                    const cached = await caches.match(request);
-                    return cached || caches.match('/offline.html');
-                })
+            fetch(request).catch(() => caches.match('/offline.html'))
         );
         return;
     }

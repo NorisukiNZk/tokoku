@@ -161,4 +161,44 @@ class TokokuApplicationTest extends TestCase
         $this->assertSame($tech->id, $unassigned->technician_id);
         $this->assertSame(64, $unassigned->temp_after_c);
     }
+
+    public function test_livewire_http_update_endpoint_resolves_public_and_auth_components_without_419(): void
+    {
+        $routes = [
+            ['url' => '/', 'updates' => ['categorySlug' => 'vga-gpu'], 'calls' => []],
+            ['url' => '/servis', 'updates' => [], 'calls' => [['path' => '', 'method' => 'switchTab', 'params' => ['tracking']]]],
+            ['url' => '/rakit-pc', 'updates' => [], 'calls' => [['path' => '', 'method' => 'openSlotPicker', 'params' => ['cpu']]]],
+            ['url' => '/admin/login', 'updates' => [], 'calls' => [['path' => '', 'method' => 'fillLocalDemoAccount', 'params' => []]]],
+        ];
+
+        foreach ($routes as $case) {
+            app()->forgetInstance(\Filament\Livewire\ValidatePanelOrigin::class);
+            $page = $this->get($case['url']);
+            $page->assertOk();
+
+            $html = $page->getContent();
+            $csrf = preg_match('/(?:data-csrf|name="csrf-token"\s+content)="([^"]+)"/', $html, $csrfMatch) === 1
+                ? $csrfMatch[1]
+                : csrf_token();
+            $this->assertNotEmpty($csrf, "Missing CSRF token on {$case['url']}");
+            $this->assertSame(1, preg_match('/wire:snapshot="([^"]+)"/', $html, $snapMatch), "Missing wire:snapshot on {$case['url']}");
+
+            $snapshot = html_entity_decode($snapMatch[1], ENT_QUOTES, 'UTF-8');
+
+            $update = $this->withHeaders([
+                'X-Livewire' => '1',
+                'X-CSRF-TOKEN' => $csrf,
+            ])->postJson('/livewire/update', [
+                '_token' => $csrf,
+                'components' => [[
+                    'snapshot' => $snapshot,
+                    'updates' => $case['updates'],
+                    'calls' => $case['calls'],
+                ]],
+            ]);
+
+            $update->assertOk();
+            $this->assertArrayHasKey('components', $update->json(), "Unexpected Livewire payload on {$case['url']}");
+        }
+    }
 }
