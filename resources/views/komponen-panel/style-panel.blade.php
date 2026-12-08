@@ -706,167 +706,194 @@
         font-size: 0.83rem;
     }
 
-    /* Split-Screen Staff Auth Experience */
+    /* Staff auth shell: 3 responsive states (phone <640px, tablet 640-959px, desktop split >=960px) */
     .tk-auth-shell {
         min-height: 100dvh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 1rem;
+        padding: 0.85rem;
         background-color: var(--tk-canvas);
+    }
+
+    .tk-auth-shell a[href],
+    .tk-auth-shell button:not(:disabled),
+    .tk-auth-shell label[for],
+    .tk-auth-shell input[type="checkbox"]:not(:disabled) {
+        cursor: pointer;
+    }
+
+    .tk-auth-shell button:disabled,
+    .tk-auth-shell input:disabled {
+        cursor: not-allowed;
     }
 
     @media (min-width: 640px) {
         .tk-auth-shell {
-            padding: 2rem;
+            padding: 1.75rem 1.5rem;
         }
     }
 
     .tk-auth-card {
         width: 100%;
-        max-width: 64rem;
-        border-radius: 1.25rem;
-        overflow: hidden;
+        max-width: 31rem;
+        border-radius: 1.15rem;
+        overflow: clip;
         display: grid;
         grid-template-columns: minmax(0, 1fr);
         background-color: var(--tk-surface);
         border: 1px solid var(--tk-border);
-        box-shadow: 0 22px 48px -14px rgba(15, 23, 42, 0.22);
+        border-top: 3px solid #FB923C;
+        box-shadow: 0 20px 44px -18px rgba(15, 23, 42, 0.24);
+        animation: tk-enter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
     }
 
     @media (min-width: 960px) {
         .tk-auth-card {
-            grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-            min-height: 37rem;
+            max-width: 65rem;
+            grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+            min-height: 39.5rem;
+            border-top: 1px solid var(--tk-border);
         }
     }
 
     .tk-auth-showcase {
+        display: none;
         background-color: #0F172A;
         color: #F8FAFC;
-        padding: 1rem 1.25rem;
-        display: flex;
+        padding: 2.35rem 2.25rem;
         flex-direction: column;
         justify-content: space-between;
-        gap: 1.25rem;
-        order: 2;
-        border-top: 1px solid #334155;
-    }
-
-    .tk-auth-form-pane {
-        order: 1;
-    }
-
-    .tk-auth-desktop-only {
-        display: none !important;
-    }
-
-    .tk-auth-mobile-only {
-        display: inline-flex;
-    }
-
-    .tk-auth-switch-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.5rem;
+        gap: 1.75rem;
+        border-top: 3px solid #FB923C;
+        border-inline-end: 1px solid #334155;
     }
 
     @media (min-width: 960px) {
         .tk-auth-showcase {
-            padding: 2.35rem;
-            order: 1;
-            border-top: 0;
-            border-inline-end: 1px solid #334155;
-        }
-
-        .tk-auth-form-pane {
-            order: 2;
-        }
-
-        .tk-auth-desktop-only {
-            display: flex !important;
-        }
-
-        .tk-auth-mobile-only {
-            display: none !important;
-        }
-
-        .tk-auth-switch-grid {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.55rem;
-            padding-top: 0.5rem;
         }
     }
 
-    .tk-auth-badge {
+    .tk-auth-wordmark {
         display: inline-flex;
         align-items: center;
-        padding: 0.25rem 0.65rem;
-        border-radius: 0.4rem;
-        background-color: #FB923C;
-        color: #0F172A;
+        gap: 0.7rem;
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .tk-auth-mark {
+        width: 2.35rem;
+        height: 2.35rem;
+        border-radius: 0.6rem;
+        background-color: #0B1220;
+        border: 1.5px solid #FB923C;
+        color: #F8FAFC;
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         font-weight: 800;
-        font-size: 0.7rem;
-        letter-spacing: 0.04em;
-        text-transform: uppercase;
+        font-size: 1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
     }
 
     .tk-auth-showcase-title {
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-        font-size: 1.45rem;
+        font-size: 1.55rem;
         font-weight: 800;
         color: #F8FAFC;
         line-height: 1.22;
         letter-spacing: -0.02em;
-        margin: 0.65rem 0 0 0;
+        margin: 0;
     }
 
     .tk-auth-showcase-desc {
-        font-size: 0.84rem;
+        font-size: 0.875rem;
         color: #CBD5E1;
-        line-height: 1.55;
-        margin: 0.5rem 0 0 0;
+        line-height: 1.6;
+        margin: 0.65rem 0 0 0;
     }
 
-    .tk-auth-art {
-        width: 100%;
-        border-radius: 0.85rem;
+    .tk-auth-ledger {
+        background-color: #1E293B;
         border: 1px solid #334155;
-        background-color: #0B1220;
+        border-radius: 0.85rem;
         overflow: hidden;
     }
 
-    .tk-auth-feature-list {
+    .tk-auth-ledger-head {
+        padding: 0.7rem 1rem;
+        border-bottom: 1px solid #334155;
         display: flex;
-        flex-direction: column;
-        gap: 0.55rem;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #CBD5E1;
+    }
+
+    .tk-auth-ledger-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.72rem 1rem;
+        border-bottom: 1px solid #293548;
+    }
+
+    .tk-auth-ledger-row:last-child {
+        border-bottom: 0;
+    }
+
+    .tk-auth-ledger-label {
+        font-size: 0.82rem;
+        color: #CBD5E1;
+    }
+
+    .tk-auth-ledger-val {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: 0.96rem;
+        font-weight: 800;
+        color: #F8FAFC;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .tk-auth-scope-list {
         margin: 0;
         padding: 0;
         list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
     }
 
-    .tk-auth-feature-item {
-        background-color: #1E293B;
-        border: 1px solid #334155;
-        border-radius: 0.7rem;
-        padding: 0.65rem 0.85rem;
+    .tk-auth-scope-item {
         display: flex;
         align-items: flex-start;
         gap: 0.6rem;
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         color: #CBD5E1;
-        line-height: 1.4;
+        line-height: 1.5;
     }
 
-    .tk-auth-feature-dot {
-        width: 0.45rem;
-        height: 0.45rem;
-        border-radius: 999px;
-        background-color: #FB923C;
-        margin-top: 0.35rem;
+    .tk-auth-scope-ico {
+        width: 1rem;
+        height: 1rem;
+        color: #FB923C;
+        margin-top: 0.16rem;
         flex-shrink: 0;
+    }
+
+    .tk-auth-showcase-foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.6rem;
+        padding-top: 1.15rem;
+        border-top: 1px solid #334155;
     }
 
     .tk-auth-ink-btn {
@@ -875,9 +902,9 @@
         justify-content: center;
         gap: 0.4rem;
         min-height: 2.75rem;
-        padding: 0 0.85rem;
+        padding: 0 0.9rem;
         border-radius: 0.6rem;
-        font-size: 0.78rem;
+        font-size: 0.8rem;
         font-weight: 600;
         color: #F8FAFC;
         background-color: transparent;
@@ -892,18 +919,26 @@
     }
 
     .tk-auth-form-pane {
-        padding: 1.65rem 1.35rem;
+        padding: 1.35rem 1.2rem;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
-        gap: 1.5rem;
+        gap: 1.35rem;
         background-color: var(--tk-surface);
         color: var(--tk-ink);
+        min-width: 0;
     }
 
     @media (min-width: 640px) {
         .tk-auth-form-pane {
-            padding: 2.35rem 2.5rem;
+            padding: 2rem 2.25rem;
+            gap: 1.5rem;
+        }
+    }
+
+    @media (min-width: 960px) {
+        .tk-auth-form-pane {
+            padding: 2.25rem 2.6rem;
         }
     }
 
@@ -911,25 +946,117 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 0.75rem;
+        gap: 0.65rem;
         flex-wrap: wrap;
+    }
+
+    .tk-auth-mobile-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.55rem;
+        text-decoration: none;
+        color: var(--tk-ink);
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-weight: 800;
+        font-size: 0.96rem;
+    }
+
+    @media (min-width: 960px) {
+        .tk-auth-mobile-brand {
+            display: none;
+        }
+    }
+
+    .tk-auth-role-switch {
+        display: inline-grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.25rem;
+        padding: 0.25rem;
+        border-radius: 0.7rem;
+        background-color: var(--tk-subtle);
+        border: 1px solid var(--tk-border);
+        width: 100%;
+    }
+
+    @media (min-width: 480px) {
+        .tk-auth-role-switch {
+            width: auto;
+        }
+    }
+
+    .tk-auth-role-tab {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        padding: 0 0.85rem;
+        border-radius: 0.52rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--tk-muted);
+        text-decoration: none;
+        border: 1px solid transparent;
+        white-space: nowrap;
+        transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+    }
+
+    .tk-auth-role-tab:hover {
+        color: var(--tk-ink);
+    }
+
+    .tk-auth-role-tab-active {
+        background-color: var(--tk-surface);
+        color: var(--tk-ink);
+        border-color: var(--tk-border-strong);
+        font-weight: 700;
+    }
+
+    .tk-auth-theme-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        min-height: 2.75rem;
+        padding: 0 0.85rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--tk-border-strong);
+        background-color: var(--tk-surface);
+        color: var(--tk-ink);
+        font-size: 0.8rem;
+        font-weight: 600;
+        transition: background-color 140ms ease, border-color 140ms ease;
+    }
+
+    .tk-auth-theme-btn:hover {
+        background-color: var(--tk-subtle);
+    }
+
+    .tk-auth-main-slot {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 100%;
+        max-width: 27rem;
+        margin-inline: auto;
     }
 
     .tk-auth-heading {
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-        font-size: 1.55rem;
+        font-size: clamp(1.32rem, 2.2vw, 1.62rem);
         font-weight: 800;
         color: var(--tk-ink);
         margin: 0;
-        line-height: 1.2;
+        line-height: 1.22;
         letter-spacing: -0.02em;
     }
 
     .tk-auth-desc {
         font-size: 0.86rem;
         color: var(--tk-muted);
-        margin: 0.35rem 0 0 0;
-        line-height: 1.5;
+        margin: 0.4rem 0 0 0;
+        line-height: 1.55;
     }
 
     .tk-auth-form {
@@ -954,18 +1081,19 @@
 
     .tk-auth-input {
         width: 100%;
-        min-height: 2.9rem;
-        padding: 0.55rem 0.9rem 0.55rem 2.55rem;
+        min-height: 3rem;
+        padding: 0.55rem 0.9rem 0.55rem 2.65rem;
         border-radius: 0.65rem;
         border: 1px solid var(--tk-border-strong);
         background-color: var(--tk-surface);
         color: var(--tk-ink);
-        font-size: 0.9rem;
-        transition: border-color 150ms ease;
+        font-size: 0.92rem;
+        scroll-margin-bottom: 6rem;
+        transition: border-color 150ms ease, background-color 150ms ease;
     }
 
     .tk-auth-input-pw {
-        padding-inline-end: 4.5rem;
+        padding-inline-end: 6.2rem;
     }
 
     .tk-auth-input:hover,
@@ -973,9 +1101,14 @@
         border-color: var(--tk-accent);
     }
 
+    .tk-auth-input[aria-invalid="true"] {
+        border-color: var(--tk-err-bd);
+        background-color: var(--tk-err-bg);
+    }
+
     .tk-auth-input-icon {
         position: absolute;
-        inset-inline-start: 0.82rem;
+        inset-inline-start: 0.85rem;
         width: 1.1rem;
         height: 1.1rem;
         color: var(--tk-muted);
@@ -984,16 +1117,19 @@
 
     .tk-auth-pw-toggle {
         position: absolute;
-        inset-inline-end: 0.35rem;
-        min-height: 2.25rem;
+        inset-inline-end: 0.2rem;
+        min-height: 2.75rem;
         padding: 0 0.65rem;
-        border-radius: 0.45rem;
+        border-radius: 0.5rem;
         border: 1px solid transparent;
         background: transparent;
         color: var(--tk-muted);
         font-size: 0.76rem;
         font-weight: 600;
-        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        transition: color 140ms ease, background-color 140ms ease;
     }
 
     .tk-auth-pw-toggle:hover {
@@ -1002,15 +1138,103 @@
     }
 
     .tk-auth-link {
-        font-size: 0.8rem;
+        font-size: 0.82rem;
         font-weight: 600;
         color: var(--tk-accent-soft-fg);
         text-decoration: none;
-        padding: 0.15rem 0;
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        padding: 0.25rem 0;
+    }
+
+    .tk-auth-link-compact {
+        min-height: 2rem;
     }
 
     .tk-auth-link:hover {
         text-decoration: underline;
+    }
+
+    .tk-caps-warn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 0.4rem;
+        padding: 0.38rem 0.65rem;
+        border-radius: 0.5rem;
+        background-color: var(--tk-warn-bg);
+        color: var(--tk-warn-fg);
+        border: 1px solid var(--tk-warn-bd);
+        font-size: 0.76rem;
+        font-weight: 600;
+    }
+
+    .tk-auth-stepper {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
+        margin-bottom: 0.25rem;
+    }
+
+    .tk-auth-step {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.55rem 0.75rem;
+        border-radius: 0.6rem;
+        border: 1px solid var(--tk-border);
+        background-color: var(--tk-subtle);
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: var(--tk-muted);
+    }
+
+    .tk-auth-step-active {
+        border-color: var(--tk-accent);
+        background-color: var(--tk-accent-soft);
+        color: var(--tk-accent-soft-fg);
+        font-weight: 700;
+    }
+
+    .tk-auth-step-done {
+        border-color: var(--tk-ok-bd);
+        background-color: var(--tk-ok-bg);
+        color: var(--tk-ok-fg);
+        font-weight: 700;
+    }
+
+    .tk-auth-step-num {
+        width: 1.35rem;
+        height: 1.35rem;
+        border-radius: 999px;
+        border: 1px solid currentColor;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.72rem;
+        font-weight: 700;
+        flex-shrink: 0;
+    }
+
+    .tk-pw-rules {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem 0.9rem;
+        margin-top: 0.45rem;
+        font-size: 0.76rem;
+    }
+
+    .tk-pw-rule {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        color: var(--tk-muted);
+        font-weight: 600;
+    }
+
+    .tk-pw-rule-ok {
+        color: var(--tk-ok-fg);
     }
 
     .tk-auth-captcha-box {
@@ -1020,85 +1244,98 @@
         padding: 0.85rem 1rem;
         display: flex;
         flex-direction: column;
-        gap: 0.6rem;
-        overflow: hidden;
+        gap: 0.55rem;
     }
 
     .tk-recaptcha-mount {
         min-height: 78px;
+        position: relative;
+        overflow-x: auto;
     }
 
-    @media (max-width: 420px) {
-        .tk-recaptcha-mount {
-            transform: scale(0.85);
-            transform-origin: left top;
-            min-height: 66px;
-        }
-    }
-
-    .tk-auth-captcha-row {
+    .tk-recaptcha-loading {
+        min-height: 74px;
+        border-radius: 0.5rem;
+        border: 1px dashed var(--tk-border-strong);
+        background-color: var(--tk-surface);
+        color: var(--tk-muted);
         display: flex;
         align-items: center;
-        justify-content: space-between;
-        gap: 0.65rem;
-        flex-wrap: wrap;
+        gap: 0.55rem;
+        padding: 0 0.85rem;
+        font-size: 0.8rem;
+        font-weight: 500;
     }
 
-    .tk-auth-captcha-input {
-        width: 6.5rem;
-        min-height: 2.65rem;
-        padding: 0.4rem 0.7rem;
-        border-radius: 0.55rem;
-        border: 1px solid var(--tk-border-strong);
-        background-color: var(--tk-surface);
-        color: var(--tk-ink);
-        font-size: 0.92rem;
-        font-weight: 700;
-        text-align: center;
-        font-variant-numeric: tabular-nums;
+    @media (max-width: 390px) {
+        .tk-recaptcha-mount {
+            transform: scale(0.86);
+            transform-origin: left top;
+            min-height: 67px;
+        }
     }
 
     .tk-auth-submit {
         width: 100%;
-        min-height: 3rem;
+        min-height: 3.05rem;
         padding: 0 1.25rem;
-        border-radius: 0.7rem;
+        border-radius: 0.65rem;
         border: 1px solid transparent;
         background-color: var(--tk-accent);
         color: var(--tk-accent-fg);
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
         font-size: 0.95rem;
         font-weight: 700;
-        cursor: pointer;
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        gap: 0.5rem;
+        gap: 0.55rem;
         transition: background-color 150ms ease, transform 120ms ease;
     }
 
-    .tk-auth-submit:hover {
+    .tk-auth-submit:hover:not(:disabled) {
         background-color: var(--tk-accent-hover);
     }
 
+    .tk-auth-submit:active:not(:disabled) {
+        transform: scale(0.985);
+    }
+
     .tk-auth-submit:disabled {
-        opacity: 0.65;
-        cursor: not-allowed;
+        opacity: 0.68;
+    }
+
+    @keyframes tk-spin {
+        to { transform: rotate(360deg); }
+    }
+
+    .tk-spinner {
+        width: 1rem;
+        height: 1rem;
+        border-radius: 999px;
+        border: 2px solid currentColor;
+        border-top-color: transparent;
+        display: inline-block;
+        animation: tk-spin 650ms linear infinite;
     }
 
     .tk-auth-error {
-        font-size: 0.78rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 0.4rem;
+        font-size: 0.79rem;
         font-weight: 600;
         color: var(--tk-err-fg);
-        margin: 0.3rem 0 0 0;
+        margin: 0.38rem 0 0 0;
+        line-height: 1.4;
     }
 
     .tk-auth-alert-ok {
         background-color: var(--tk-ok-bg);
         color: var(--tk-ok-fg);
         border: 1px solid var(--tk-ok-bd);
-        border-radius: 0.75rem;
-        padding: 0.9rem 1rem;
+        border-radius: 0.7rem;
+        padding: 0.85rem 1rem;
         font-size: 0.84rem;
         line-height: 1.5;
     }
@@ -1107,18 +1344,53 @@
         background-color: var(--tk-accent-soft);
         color: var(--tk-accent-soft-fg);
         border: 1px solid var(--tk-accent);
-        border-radius: 0.75rem;
-        padding: 0.8rem 0.95rem;
-        font-size: 0.78rem;
+        border-radius: 0.7rem;
+        padding: 0.75rem 0.9rem;
+        font-size: 0.8rem;
         line-height: 1.45;
     }
 
+    .tk-auth-footer {
+        border-top: 1px solid var(--tk-border);
+        padding-top: 0.95rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem 1rem;
+        flex-wrap: wrap;
+        font-size: 0.76rem;
+        color: var(--tk-muted);
+    }
+
+    .tk-auth-mobile-home {
+        display: inline-flex;
+        align-items: center;
+        min-height: 2.75rem;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--tk-accent-soft-fg);
+        text-decoration: none;
+    }
+
+    .tk-auth-mobile-home:hover {
+        text-decoration: underline;
+    }
+
+    @media (min-width: 960px) {
+        .tk-auth-mobile-home {
+            display: none;
+        }
+    }
+
     .tk-auth-input:focus-visible,
-    .tk-auth-captcha-input:focus-visible,
     .tk-auth-pw-toggle:focus-visible,
     .tk-auth-submit:focus-visible,
     .tk-auth-ink-btn:focus-visible,
-    .tk-auth-link:focus-visible {
+    .tk-auth-link:focus-visible,
+    .tk-auth-role-tab:focus-visible,
+    .tk-auth-theme-btn:focus-visible,
+    .tk-auth-mobile-home:focus-visible,
+    .tk-auth-shell input[type="checkbox"]:focus-visible {
         outline: 3px solid var(--tk-accent);
         outline-offset: 2px;
     }
@@ -1558,15 +1830,18 @@
 
     @media (prefers-reduced-motion: reduce) {
         .tk-anim-enter,
+        .tk-auth-card,
         .tk-modal-backdrop,
         .tk-drawer,
-        .tk-live-dot {
+        .tk-live-dot,
+        .tk-spinner {
             animation: none !important;
         }
         .tk-kpi-card,
         .tk-lane-card,
         .tk-btn,
-        .tk-cmd-btn-accent {
+        .tk-cmd-btn-accent,
+        .tk-auth-submit {
             transition: none !important;
             transform: none !important;
         }
